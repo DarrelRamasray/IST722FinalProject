@@ -1,6 +1,6 @@
 -- =====================================================================
 -- fact_employee.sql
--- Location: models/chinook/03_employee_hire/ (dbt platform: ist722dbt, music_sales/models/chinook/)
+-- Location: models/chinook/01_employee_hire/ (dbt platform: ist722dbt, music_sales/models/chinook/)
 -- Design:  fact_employee sheet, 1. Bus Matrix workbook
 -- Grain:   one row per employee hired (8 rows)
 -- Sources: RAW.CHINOOK.EMPLOYEE (real: hire date, birth date) and
