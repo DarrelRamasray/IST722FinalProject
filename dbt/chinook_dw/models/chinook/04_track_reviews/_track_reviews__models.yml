@@ -1,0 +1,60 @@
+# =====================================================================
+# _track_reviews__models.yml · Track Reviews tests (11)
+# fact_track_review: not_null on every key and fact, a relationships
+# test from each foreign key to its dimension, and accepted_values
+# tests pinning both sentiment flags to 0 or 1.
+#
+# Composite uniqueness of (customerid, trackid), which is the declared
+# grain, is not tested here: a plain unique test takes one column and
+# dbt_utils is not installed in this project. It is check 4 in
+# track_reviews.sql STEP 7.
+# =====================================================================
+
+version: 2
+
+models:
+  - name: fact_track_review
+    description: "Transaction; one row per customer review of a track. Each row is unique by customerid and trackid."
+    columns:
+      - name: customerid
+        description: "Source key used for drill-through; degenerate dimension"
+        data_tests:
+          - not_null
+      - name: trackid
+        description: "Source key used for drill-through; degenerate dimension"
+        data_tests:
+          - not_null
+      - name: customerkey
+        description: "Dimension FK for dim_customer"
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customer')
+                field: customerkey
+      - name: trackkey
+        description: "Dimension FK for dim_track; gives name, genre, media type, artist, album"
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_track')
+                field: trackkey
+      - name: likecount
+        description: "1 when the review is a like, else 0; Additive"
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+      - name: dislikecount
+        description: "1 when the review is a dislike, else 0; Additive"
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+      - name: reviewcount
+        description: "So reviews can be counted; Always 1; Additive"
+        data_tests:
+          - not_null
