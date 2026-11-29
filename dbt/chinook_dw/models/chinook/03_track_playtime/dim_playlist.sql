@@ -1,6 +1,6 @@
 -- =====================================================================
 -- dim_playlist.sql
--- Location: models/chinook/02_track_playtime/ (dbt platform: ist722dbt, music_sales/models/chinook/)
+-- Location: models/chinook/03_track_playtime/ (dbt platform: ist722dbt, music_sales/models/chinook/)
 -- Design:  dim_playlist sheet, 1. Bus Matrix workbook
 -- Grain:   one row per playlist (18 rows)
 -- Key:     playlistkey holds the source PlaylistId, the same convention
