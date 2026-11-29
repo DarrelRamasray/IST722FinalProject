@@ -15,18 +15,31 @@ sources:
     database: RAW
     schema: CHINOOK
     tables:
-      - name: album
-      - name: artist
-      - name: customer
-      - name: employee
-      - name: genre
-      - name: invoice
-      - name: invoiceline
-      - name: mediatype
-      - name: track
-      - name: playlist
-      - name: playlisttrack
-      - name: trackplays
-        description: "SIMULATED play events (Chinook has no play-event table). Generated with seed 722 from real customer, playlist and track IDs."
-      - name: employeesalary
-        description: "SIMULATED annual starting salary (CAD) per employee (Chinook has no salary data). Generated with seed 722 inside a fixed range per title."
+        - name: album
+          description: One record per album.
+        - name: artist
+          description: One record per artist.
+        - name: customer
+          description: One record per customer.
+        - name: employee
+          description: One record per employee.
+        - name: genre
+          description: Genre lookup table.
+        - name: invoice
+          description: One record per invoice.
+        - name: invoiceline
+          description: One record per item sold on an invoice.
+        - name: mediatype
+          description: Media type lookup table.
+        - name: playlist
+          description: One record per playlist.
+        - name: playlisttrack
+          description: One record per track in a playlist.
+        - name: track
+          description: One record per track.
+        - name: customer_track_reviews
+          description: One record per customer review of a track.
+        - name: trackplays
+          description: SIMULATED play events (Chinook has no play-event table). Generated with seed 722 from real customer, playlist and track IDs.
+        - name: employeesalary
+          description: SIMULATED annual starting salary (CAD) per employee (Chinook has no salary data). Generated with seed 722 inside a fixed range per title.
