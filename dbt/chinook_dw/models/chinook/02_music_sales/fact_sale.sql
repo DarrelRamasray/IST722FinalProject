@@ -1,6 +1,6 @@
 -- =====================================================================
 -- fact_sale.sql
--- Location: models/chinook/01_music_sales/ (dbt platform: ist722dbt, music_sales/models/chinook/)
+-- Location: models/chinook/02_music_sales/ (dbt platform: ist722dbt, music_sales/models/chinook/)
 -- Design:  fact_sale sheet, 1. Bus_MatrixV7_simplified.xlsx
 -- Grain:   one row per track sold on an invoice line
 -- =====================================================================
