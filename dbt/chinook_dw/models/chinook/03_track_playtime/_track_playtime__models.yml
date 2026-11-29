@@ -1,6 +1,6 @@
 # =====================================================================
 # _track_playtime__models.yml
-# Location: models/chinook/02_track_playtime/ (dbt platform: ist722dbt, music_sales/models/chinook/)
+# Location: models/chinook/03_track_playtime/ (dbt platform: ist722dbt, music_sales/models/chinook/)
 # What it does: describes dim_playlist and fact_track_playtime and adds a
 #   data test for every PK, unique and not_null tick in their design
 #   sheets, plus a relationships test for every FK Ref Dimension.col.
