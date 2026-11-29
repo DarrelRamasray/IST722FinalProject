@@ -1,6 +1,6 @@
 # =====================================================================
 # _employee_hire__models.yml
-# Location: models/chinook/03_employee_hire/ (dbt platform: ist722dbt, music_sales/models/chinook/)
+# Location: models/chinook/01_employee_hire/ (dbt platform: ist722dbt, music_sales/models/chinook/)
 # What it does: describes fact_employee and adds a data test for every
 #   PK, unique and not_null tick in its design sheet, a relationships
 #   test for every FK Ref Dimension.col, and the allowed salary bands.
