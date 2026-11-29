@@ -1,0 +1,49 @@
+# =====================================================================
+# _rep_portfolio__models.yml · Support Rep Portfolio tests (9)
+# fact_rep_portfolio: not_null on every key and fact, a relationships
+# test from each foreign key to its dimension, and a model-level unique
+# test on the concatenated grain keys.
+# =====================================================================
+
+version: 2
+
+models:
+  - name: fact_rep_portfolio
+    description: "Periodic snapshot; one row per support rep per month. Each row is unique by employeeid and monthdatekey."
+    columns:
+      - name: employeeid
+        description: "Primary key of the source system table; used for drill-through"
+        data_tests:
+          - not_null
+      - name: employeekey
+        description: "Dimension FK for dim_employee"
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_employee')
+                field: employeekey
+      - name: monthdatekey
+        description: "Dimension FK for dim_date; first day of the month"
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: datekey
+      - name: activecustomercount
+        description: "Count of rep's customers who made a purchase that month; Semi-additive: can be added across reps in one month, but not across months."
+        data_tests:
+          - not_null
+      - name: invoicecount
+        description: "Count of rep's invoices for the month; Additive"
+        data_tests:
+          - not_null
+      - name: revenue
+        description: "Total revenue rep generated for the month; Additive"
+        data_tests:
+          - not_null
+    data_tests:
+      - unique:
+          description: monthdatekey and employeeid must be a unique combination
+          column_name: "(monthdatekey || '-' || employeeid)"
