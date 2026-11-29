@@ -19,6 +19,7 @@ Each developer's dbt credentials build the project into their own schema, so the
 | 04 | *To be added* | Insha | | `business_processes/04_<name>/` |
 | 05 | Track Catalog | Melanie | `fact_track_catalog` + the shared `dim_track`, `dim_date` | [track_catalog.sql](business_processes/05_track_catalog/track_catalog.sql) |
 | 06 | Support Rep Portfolio | Melanie | `fact_rep_portfolio` + the shared `dim_employee`, `dim_date` | [rep_portfolio.sql](business_processes/06_rep_portfolio/rep_portfolio.sql) |
+| 07 | *To be added* | Insha | | `business_processes/07_<name>/` |
 
 Each `.sql` file is a complete record of one process, written as 8 steps: extract, create RAW tables, upload, load, verify RAW, dbt models and tests, verify the star, and Power BI. Each step names the tool it runs in.
 
