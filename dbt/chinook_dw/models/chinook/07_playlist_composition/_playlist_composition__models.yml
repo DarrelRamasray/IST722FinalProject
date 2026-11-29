@@ -1,0 +1,49 @@
+# =====================================================================
+# _playlist_composition__models.yml · Playlist Composition tests (8)
+# fact_playlist: not_null on every key and on the count column, a
+# relationships test from each foreign key to its dimension, and an
+# accepted_values test pinning placementcount to 1.
+#
+# Composite uniqueness of (playlistid, trackid), which is the declared
+# grain, is not tested here: a plain unique test takes one column and
+# dbt_utils is not installed in this project. It is check 7 in
+# playlist_composition.sql STEP 7.
+# =====================================================================
+
+version: 2
+
+models:
+  - name: fact_playlist
+    description: "Factless; one row per track in a playlist. Each row is unique by playlistid and trackid."
+    columns:
+      - name: playlistid
+        description: "Source key used for drill-through; degenerate dimension"
+        data_tests:
+          - not_null
+      - name: trackid
+        description: "Source key used for drill-through; degenerate dimension"
+        data_tests:
+          - not_null
+      - name: playlistkey
+        description: "Dimension FK for dim_playlist"
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_playlist')
+                field: playlistkey
+      - name: trackkey
+        description: "Dimension FK for dim_track; gives name, genre, media type, artist, album"
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_track')
+                field: trackkey
+      - name: placementcount
+        description: "So playlist entries can be counted; Always 1; Additive"
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [1]
