@@ -14,13 +14,13 @@ models/chinook/
   03_track_playtime/
     fact_track_playtime  dim_playlist                 + 18 tests
   04_track_reviews/
-    fact_track_review                                 + 15 tests
+    fact_track_review                                 + 11 tests
   05_track_catalog/
     fact_track_catalog                                + 11 tests
   06_rep_portfolio/
     fact_rep_portfolio                                +  9 tests
   07_playlist_composition/
-    fact_playlist  dim_playlist                       + 13 tests
+    fact_playlist                                     +  8 tests
 ```
 
 - **Which process uses which dimension:**
@@ -33,7 +33,7 @@ models/chinook/
   - Playlist Composition: `dim_playlist`, `dim_track`
 - **Fact models read `source()`, not `ref()`.** Every fact table builds its `stg_` CTEs straight from `RAW.CHINOOK` and derives its dimension keys there, so the dbt lineage graph shows no edge from a fact to a dimension. The star schema relationships are declared and enforced by the `relationships` tests in each process's `_models.yml`, not by the DAG.
 - **Processes 05 and 06 add no sources.** Both are built from RAW tables that Music Sales already registered, so `_chinook__sources.yml` is unchanged. A business process that reuses existing dimensions costs one fact table, not a new pipeline.
-- **Run:** `dbt build`, which gives 11 models and 99 tests, all passing. `dbt_project.yml` builds every model under `models/chinook` (all subfolders) in `<dev schema>_CHINOOK`, for example `ANALYTICS.DBT_DRAMASRAY_CHINOOK` or `ANALYTICS.DBT_MTHOMAS_CHINOOK` or `ANALYTICS.DBT_IMANIYAR_CHINOOK`. Each developer's credentials build into their own schema, so the dimensions conform through shared model code rather than one physical copy.
+- **Run:** `dbt build`, which gives 13 models and 118 tests, all passing. `dbt_project.yml` builds every model under `models/chinook` (all subfolders) in `<dev schema>_CHINOOK`, for example `ANALYTICS.DBT_DRAMASRAY_CHINOOK` or `ANALYTICS.DBT_MTHOMAS_CHINOOK` or `ANALYTICS.DBT_IMANIYAR_CHINOOK`. Each developer's credentials build into their own schema, so the dimensions conform through shared model code rather than one physical copy.
 - **Two models override the project default of `+materialized: table`.** Both periodic snapshot fact tables are `incremental` with `incremental_strategy = 'merge'`, keyed on their declared grain:
   - `fact_track_catalog` — `snapshotdatekey` + `trackid`. Also sets `full_refresh = false`, so `dbt build --full-refresh` skips it. The catalog snapshot captures state the source overwrites; dropping the table would destroy history that cannot be rebuilt.
   - `fact_rep_portfolio` — `monthdatekey` + `employeeid`. Full refresh stays available, because this table is derived from invoice history that persists. It reprocesses a two-month window on each run, since the current and prior months are still accumulating invoices.
