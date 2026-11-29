@@ -57,3 +57,39 @@ Total Starting Salary = SUM ( FACT_EMPLOYEE[STARTINGSALARY] )
 
 // Expected: 71,125   (format: Whole number)
 Average Starting Salary = DIVIDE ( [Total Starting Salary], [Hires] )
+
+// ---- Track Reviews (home table FACT_TRACK_REVIEW) ----
+// Expected: 1,500
+Reviews = SUM ( FACT_TRACK_REVIEW[REVIEWCOUNT] )
+
+// Expected: 954
+Likes = SUM ( FACT_TRACK_REVIEW[LIKECOUNT] )
+
+// Expected: 546
+Dislikes = SUM ( FACT_TRACK_REVIEW[DISLIKECOUNT] )
+
+// Expected: 0.636 (format as a percentage: 63.6%)
+% Positive = DIVIDE ( [Likes], [Reviews] )
+
+// Expected: 1,154   (of 3,503 tracks in the catalogue)
+Tracks Reviewed = DISTINCTCOUNT ( FACT_TRACK_REVIEW[TRACKKEY] )
+
+// ---- Playlist Composition (home table FACT_PLAYLIST) ----
+// Expected: 8,715
+Placements = SUM ( FACT_PLAYLIST[PLACEMENTCOUNT] )
+
+// Expected: 18
+Playlists = DISTINCTCOUNT ( FACT_PLAYLIST[PLAYLISTKEY] )
+
+// Expected: 3,503   (every track in the catalogue is on a playlist)
+Tracks on Playlists = DISTINCTCOUNT ( FACT_PLAYLIST[TRACKKEY] )
+
+// Expected: 2.5   (format: Decimal number, 1 decimal place)
+Avg Placements per Track = DIVIDE ( [Placements], [Tracks on Playlists] )
+
+// ---- Shared (home table DIM_TRACK) ----
+// Expected: 3,503
+Tracks in Catalogue = COUNTROWS ( DIM_TRACK )
+
+// Expected: 0.329 (format as a percentage: 32.9%)
+Review Coverage % = DIVIDE ( [Tracks Reviewed], [Tracks in Catalogue] )
